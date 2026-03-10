@@ -1,8 +1,9 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Versus Game Zone</title>
+<title>Versus Game Hub</title>
 
 <style>
 
@@ -61,6 +62,11 @@ color:white;
 margin-top:10px;
 }
 
+.wallet{
+font-size:18px;
+margin-top:10px;
+}
+
 .slot{
 font-size:40px;
 letter-spacing:10px;
@@ -72,9 +78,9 @@ font-size:30px;
 margin:20px;
 }
 
-.wallet{
-font-size:18px;
-margin-top:10px;
+.dice{
+font-size:50px;
+margin:20px;
 }
 
 </style>
@@ -84,13 +90,14 @@ margin-top:10px;
 <body>
 
 <header>
-Versus Game Zone
+Versus Game Hub
 </header>
 
 <nav>
 <button onclick="openPage('home')">Home</button>
 <button onclick="openPage('slots')">Slots</button>
 <button onclick="openPage('wheel')">Spin</button>
+<button onclick="openPage('dice')">Dice</button>
 <button onclick="openPage('wallet')">Wallet</button>
 </nav>
 
@@ -99,7 +106,7 @@ Versus Game Zone
 <section id="home" class="active">
 
 <div class="card">
-<h3>Welcome to Game Zone</h3>
+<h3>Welcome to Versus Game Hub</h3>
 <p>Play games and win rewards</p>
 </div>
 
@@ -141,7 +148,7 @@ Spin (₹50)
 <h3>Spin Wheel</h3>
 
 <div class="wheel" id="wheelResult">
-🎯
+🎡
 </div>
 
 <button class="play" onclick="spinWheel()">
@@ -149,6 +156,28 @@ Spin (₹30)
 </button>
 
 <p id="wheelMsg"></p>
+
+</div>
+
+</section>
+
+<!-- DICE GAME -->
+
+<section id="dice">
+
+<div class="card">
+
+<h3>Dice Game</h3>
+
+<div class="dice" id="diceResult">
+🎲
+</div>
+
+<button class="play" onclick="rollDice()">
+Roll Dice (₹20)
+</button>
+
+<p id="diceMsg"></p>
 
 </div>
 
@@ -209,7 +238,6 @@ document.getElementById("slotResult").innerText=a+" "+b+" "+c
 if(a==b && b==c){
 
 balance += 500
-
 document.getElementById("slotMsg").innerText="Jackpot! You won ₹500"
 
 }else{
@@ -247,9 +275,40 @@ updateWallet()
 
 }
 
+/* DICE GAME */
+
+function rollDice(){
+
+if(balance < 20){
+document.getElementById("diceMsg").innerText="Not enough balance"
+return
+}
+
+balance -= 20
+
+let dice=Math.floor(Math.random()*6)+1
+
+document.getElementById("diceResult").innerText="🎲 "+dice
+
+if(dice==6){
+
+balance+=200
+document.getElementById("diceMsg").innerText="Lucky 6! You won ₹200"
+
+}else{
+
+document.getElementById("diceMsg").innerText="Try again"
+
+}
+
+updateWallet()
+
+}
+
 updateWallet()
 
 </script>
 
 </body>
 </html>
+```
