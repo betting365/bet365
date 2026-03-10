@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Versus Game Zone</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+header{
+background:#020617;
+padding:15px;
+font-size:22px;
+font-weight:bold;
+}
+
+nav{
+display:flex;
+justify-content:space-around;
+background:#020617;
+padding:10px;
+}
+
+nav button{
+background:#1e293b;
+border:none;
+color:white;
+padding:10px 15px;
+border-radius:6px;
+}
+
+section{
+display:none;
+padding:20px;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+margin:10px;
+}
+
+button.play{
+background:#22c55e;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+color:white;
+margin-top:10px;
+}
+
+.slot{
+font-size:40px;
+letter-spacing:10px;
+margin:20px;
+}
+
+.wheel{
+font-size:30px;
+margin:20px;
+}
+
+.wallet{
+font-size:18px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Versus Game Zone
+</header>
+
+<nav>
+<button onclick="openPage('home')">Home</button>
+<button onclick="openPage('slots')">Slots</button>
+<button onclick="openPage('wheel')">Spin</button>
+<button onclick="openPage('wallet')">Wallet</button>
+</nav>
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+<div class="card">
+<h3>Welcome to Game Zone</h3>
+<p>Play games and win rewards</p>
+</div>
+
+<div class="card">
+<h3>Wallet Balance</h3>
+<div class="wallet">₹ <span id="balance">1000</span></div>
+</div>
+
+</section>
+
+<!-- SLOT GAME -->
+
+<section id="slots">
+
+<div class="card">
+
+<h3>Slot Machine</h3>
+
+<div class="slot" id="slotResult">
+🍒 🍋 🍉
+</div>
+
+<button class="play" onclick="spinSlots()">
+Spin (₹50)
+</button>
+
+<p id="slotMsg"></p>
+
+</div>
+
+</section>
+
+<!-- SPIN WHEEL -->
+
+<section id="wheel">
+
+<div class="card">
+
+<h3>Spin Wheel</h3>
+
+<div class="wheel" id="wheelResult">
+🎯
+</div>
+
+<button class="play" onclick="spinWheel()">
+Spin (₹30)
+</button>
+
+<p id="wheelMsg"></p>
+
+</div>
+
+</section>
+
+<!-- WALLET -->
+
+<section id="wallet">
+
+<div class="card">
+
+<h3>Your Wallet</h3>
+
+<p>Balance: ₹ <span id="balance2">1000</span></p>
+
+</div>
+
+</section>
+
+<script>
+
+let balance = 1000
+
+function updateWallet(){
+document.getElementById("balance").innerText = balance
+document.getElementById("balance2").innerText = balance
+}
+
+function openPage(page){
+
+let pages=document.querySelectorAll("section")
+
+pages.forEach(p=>p.classList.remove("active"))
+
+document.getElementById(page).classList.add("active")
+
+}
+
+/* SLOT GAME */
+
+function spinSlots(){
+
+if(balance < 50){
+document.getElementById("slotMsg").innerText="Not enough balance"
+return
+}
+
+balance -= 50
+
+let items=["🍒","🍋","🍉","⭐","💎"]
+
+let a=items[Math.floor(Math.random()*items.length)]
+let b=items[Math.floor(Math.random()*items.length)]
+let c=items[Math.floor(Math.random()*items.length)]
+
+document.getElementById("slotResult").innerText=a+" "+b+" "+c
+
+if(a==b && b==c){
+
+balance += 500
+
+document.getElementById("slotMsg").innerText="Jackpot! You won ₹500"
+
+}else{
+
+document.getElementById("slotMsg").innerText="Try again"
+
+}
+
+updateWallet()
+
+}
+
+/* SPIN WHEEL */
+
+function spinWheel(){
+
+if(balance < 30){
+document.getElementById("wheelMsg").innerText="Not enough balance"
+return
+}
+
+balance -= 30
+
+let win=[0,50,100,200]
+
+let prize=win[Math.floor(Math.random()*win.length)]
+
+balance += prize
+
+document.getElementById("wheelResult").innerText="₹"+prize
+
+document.getElementById("wheelMsg").innerText="You won ₹"+prize
+
+updateWallet()
+
+}
+
+updateWallet()
+
+</script>
+
+</body>
+</html>
